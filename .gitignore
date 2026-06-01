@@ -1,0 +1,24 @@
+.android-sdk/
+.downloads/
+
+# Android / Gradle generated output
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
+*.idsig
+*.class
+*.dex
+
+# Local machine configuration
+android/local.properties
+
+# Signing keys and signing configs
+*.keystore
+android/*signing*.properties
+
+# OS/editor noise
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/

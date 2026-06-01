@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>五线谱识别练习</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <div>
+          <h1>五线谱识别练习</h1>
+          <p>高音谱号 · 单个全音符 · 字母音名</p>
+        </div>
+        <label class="sound-toggle">
+          <input id="soundToggle" type="checkbox" checked />
+          <span>声音</span>
+        </label>
+      </header>
+
+      <section id="settingsView" class="view">
+        <div class="panel settings-panel">
+          <div class="setting-group">
+            <h2>题数</h2>
+            <div class="segmented" role="group" aria-label="题数">
+              <button class="segment" data-count-option="10" type="button">10 题</button>
+              <button class="segment active" data-count-option="20" type="button">20 题</button>
+              <button class="segment" data-count-option="custom" type="button">自定义</button>
+            </div>
+            <label class="custom-count hidden" for="customCount">
+              <span>自定义题数</span>
+              <input id="customCount" type="number" min="1" max="100" value="20" />
+            </label>
+          </div>
+
+          <div class="setting-group">
+            <h2>音符模式</h2>
+            <div class="segmented" role="group" aria-label="音符模式">
+              <button class="segment active" data-mode="natural" type="button">自然音</button>
+              <button class="segment" data-mode="accidental" type="button">加升降号</button>
+            </div>
+          </div>
+
+          <div class="setting-group">
+            <h2>音符范围</h2>
+            <div class="range-controls">
+              <label>
+                <span>最低音</span>
+                <select id="minNote"></select>
+              </label>
+              <label>
+                <span>最高音</span>
+                <select id="maxNote"></select>
+              </label>
+            </div>
+            <p id="rangeError" class="error-text" aria-live="polite"></p>
+          </div>
+
+          <div class="start-row">
+            <button id="startButton" class="primary-button" type="button">开始练习</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="practiceView" class="view hidden">
+        <div class="practice-top">
+          <div>
+            <p id="progressText" class="progress-text">1 / 20</p>
+            <p id="feedbackText" class="feedback neutral" aria-live="polite">请选择音名</p>
+          </div>
+          <button id="backToSettingsButton" class="secondary-button" type="button">返回设置</button>
+        </div>
+
+        <div id="staffHost" class="staff-host" aria-label="五线谱题目"></div>
+        <div id="answerGrid" class="answer-grid"></div>
+      </section>
+
+      <section id="resultView" class="view hidden">
+        <div class="panel result-panel">
+          <p class="result-label">本轮得分</p>
+          <p id="scoreText" class="score">0</p>
+          <div class="result-stats">
+            <div>
+              <span>总题数</span>
+              <strong id="totalText">20</strong>
+            </div>
+            <div>
+              <span>首次答对</span>
+              <strong id="firstTryText">0</strong>
+            </div>
+            <div>
+              <span>非首次答对</span>
+              <strong id="retryText">0</strong>
+            </div>
+          </div>
+          <div class="result-actions">
+            <button id="retryButton" class="primary-button" type="button">再练一次</button>
+            <button id="settingsButton" class="secondary-button" type="button">返回设置</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
